@@ -20,6 +20,7 @@ A code repo to practice JavaScript using the codespaces.
 - [JavaScript Errors](#javascript-errors---quick-notes)
 - [Interview Tip](#interview-tip)
 - [call, apply & bind](#call-apply-and-bind)
+- [Function Currying or Curried Function](#function-currying)
 - [Prototype, Inheritance in Java](#javascript-prototype)
 - [Interview Questions](#interview-questions)
 - [Other Important Links](#other-important-links)
@@ -973,6 +974,49 @@ Still not clear then please refer Notes 👉[call, apply & bind](this_keyword/No
 *In one line:*  
 `call` and `apply` invoke the function immediately with a custom `this`.  
 `bind` gives you a new function with `this` locked in for later.
+
+## Function Currying
+Function Currying is a JavaScript technique in which a function that takes multiple arguments is transformed into a sequence of functions, where each function takes one argument at a time.
+
+Example : Normal Function
+```javascript
+function add(a, b) {
+    return a + b;
+}
+
+add(10, 20); // 30
+```
+__Curried function:__
+```javascript
+function add(a) {
+    return function(b) {
+        return a + b;
+    };
+}
+
+add(10)(20); // 30
+```
+__Why use currying?__
+
+It allows us to create reusable functions with predefined arguments.
+
+```js
+const add = (a) => (b) => a + b;
+
+const add10 = add(10);
+
+console.log(add10(5));  // 15
+console.log(add10(20)); // 30
+```
+Here, `add(10)` creates a new function where the first argument is already fixed to `10`.
+
+__Interview-ready definition__
+
+"Function currying is a technique of transforming a __function that accepts multiple arguments into a sequence of nested functions,__ `each accepting a single argument."`
+
+__Remember:__
+- Normal function: `add(10, 20)`
+- Curried function: `add(10)(20)`
 
 ## JavaScript Prototype
 In JavaScript, a prototype is a <mark>**built-in mechanism that allows objects to inherit features, properties, and methods from one another.**</mark> Unlike class-based languages (like Java or C++), JavaScript uses a prototype-based inheritance mode
